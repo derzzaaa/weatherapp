@@ -15,7 +15,7 @@ ctk.set_default_color_theme("blue")
 def get_weather():
     city = entry_city.get().strip()
     if not city:
-        result_label.configure(text="❌ Введите название города!", text_color="red")
+        result_label.configure(text=" Введите название города!", text_color="red")
         return
 
     url = f"http://api.openweathermap.org/data/2.5/weather?q={city}&appid={os.getenv("api_key")}&units=metric&lang=ru"
@@ -41,12 +41,12 @@ def get_weather():
             )
             result_label.configure(text=result_text, text_color="white")
         else:
-            result_label.configure(text=f"❌ {data.get('message', 'Город не найден')}", text_color="red")
+            result_label.configure(text=f" {data.get('message', 'Город не найден')}", text_color="red")
 
     except requests.exceptions.ConnectionError:
-        result_label.configure(text="❌ Нет подключения к интернету", text_color="red")
+        result_label.configure(text=" Нет подключения к интернету", text_color="red")
     except Exception as e:
-        result_label.configure(text=f"❌ Ошибка: {e}", text_color="red")
+        result_label.configure(text=f" Ошибка: {e}", text_color="red")
 
 def main():
     global app, entry_city, result_label
